@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>昼夜交替的解释 · 完整课件（教科版六年级上册 第三单元 第2课）</title>
+<style>
+  :root{
+    --bg:#0a1120;
+    --panel:#111c30;
+    --panel2:#17233c;
+    --line:#26365a;
+    --text:#e9eefc;
+    --muted:#9db0d2;
+    --accent:#ffd54a;
+    --blue:#3d7dd8;
+    --ok:#4ad295;
+    --warn:#ff8f6b;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;height:100%;}
+  body{
+    background:radial-gradient(1200px 820px at 72% 18%, #14213c 0%, var(--bg) 62%);
+    color:var(--text);
+    font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    display:flex;flex-direction:column;height:100vh;overflow:hidden;
+  }
+
+  /* ===== 顶部导航 ===== */
+  header{
+    padding:12px 26px;border-bottom:1px solid var(--line);
+    display:flex;align-items:center;gap:16px;flex:0 0 auto;
+  }
+  header h1{font-size:clamp(16px,1.5vw,22px);margin:0;font-weight:800;letter-spacing:1px;}
+  header h1 b{color:var(--accent);}
+  header .sub{color:var(--muted);font-size:clamp(11px,0.8vw,13px);}
+  header .pg-ind{color:var(--muted);font-size:clamp(13px,1vw,15px);margin-left:auto;font-variant-numeric:tabular-nums;}
+  header .pg-ind b{color:var(--text);font-size:clamp(18px,1.4vw,22px);}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    cursor:pointer;font-family:inherit;font-weight:700;
+    border-radius:10px;border:1px solid var(--line);
+    background:var(--panel2);color:var(--text);
+    padding:9px 13px;font-size:clamp(12px,.9vw,14px);transition:.16s;white-space:nowrap;
+  }
+  .btn:hover{border-color:#4a6aa0;}
+  .btn.primary{background:linear-gradient(180deg,#ffdd6b,#f3c033);color:#241c00;border-color:#f3c033;}
+  .btn.primary:hover{filter:brightness(1.05);}
+
+  /* ===== 页面容器 ===== */
+  .pages{flex:1;position:relative;min-height:0;}
+  .page{
+    position:absolute;inset:0;display:none;overflow:auto;
+    padding:clamp(18px,3vh,40px) clamp(20px,4vw,60px);
+  }
+  .page.active{display:flex;flex-direction:column;}
+
+  /* 内容页 */
+  .page.content.active{justify-content:flex-start;}
+  .page.content.active > *:first-child{margin-top:auto;}
+  .page.content.active > *:last-child{margin-bottom:auto;}
+  .pg-kicker{
+    display:inline-block;align-self:flex-start;
+    font-size:clamp(12px,1vw,15px);letter-spacing:3px;color:var(--accent);
+    border:1px solid rgba(255,213,74,.4);border-radius:999px;padding:4px 16px;margin-bottom:14px;
+    background:rgba(255,213,74,.08);
+  }
+  .pg-title{
+    font-size:clamp(26px,4.2vw,58px);margin:0 0 18px;font-weight:800;line-height:1.25;letter-spacing:1px;
+  }
+  .pg-title b{color:var(--accent);}
+  .pg-main{font-size:clamp(17px,2vw,27px);line-height:1.7;color:#dbe6fb;max-width:1000px;}
+  .pg-main p{margin:0 0 14px;}
+  .pg-q{
+    font-size:clamp(20px,2.5vw,34px);font-weight:700;color:var(--accent);
+    margin:18px 0 10px;line-height:1.5;
+  }
+  .pg-teacher{
+    margin-top:18px;font-size:clamp(13px,1.1vw,16px);color:var(--muted);
+    border-left:3px solid #3a5a8f;padding:8px 14px;background:rgba(23,35,60,.5);border-radius:0 8px 8px 0;
+    max-width:1000px;line-height:1.6;
+  }
+  .pg-teacher b{color:#c6d4ee;}
+
+  /* 目标列表 */
+  .goal-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px;max-width:1000px;}
+  .goal-list li{
+    font-size:clamp(17px,2vw,26px);line-height:1.5;
+    display:flex;gap:14px;align-items:flex-start;
+  }
+  .goal-list .n{
+    flex:0 0 34px;height:34px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;color:var(--accent);font-weight:800;font-size:16px;
+  }
+
+  /* 假说卡 */
+  .hyp-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;max-width:1100px;width:100%;}
+  .hyp-card{
+    background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 18px;
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .hyp-card .tag{font-size:12px;color:var(--muted);letter-spacing:2px;}
+  .hyp-card .t{font-size:clamp(18px,1.8vw,24px);font-weight:800;line-height:1.4;}
+  .hyp-card .d{font-size:clamp(13px,1vw,15px);color:var(--muted);}
+
+  /* 对比表 / 记录表 */
+  .big-table{width:100%;max-width:1000px;border-collapse:collapse;font-size:clamp(15px,1.7vw,22px);}
+  .big-table th,.big-table td{padding:12px 14px;text-align:left;border:1px solid var(--line);}
+  .big-table th{background:var(--panel2);color:var(--muted);font-weight:600;font-size:clamp(13px,1.2vw,17px);}
+  .big-table td.ok{color:var(--ok);font-weight:700;}
+  .big-table td.bad{color:var(--warn);font-weight:700;}
+
+  /* 结论大字页 */
+  .page.conclusion .pg-title{color:var(--accent);}
+  .concl{
+    font-size:clamp(19px,2.3vw,32px);line-height:1.9;max-width:1100px;font-weight:700;
+  }
+  .concl .hl{color:var(--accent);}
+
+  /* 研讨问答 */
+  .qa{max-width:1000px;display:flex;flex-direction:column;gap:20px;}
+  .qa-item{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 22px;}
+  .qa-item .q{font-size:clamp(17px,1.9vw,25px);font-weight:700;color:var(--accent);margin-bottom:10px;}
+  .qa-item .a{font-size:clamp(16px,1.7vw,22px);color:#dbe6fb;line-height:1.65;}
+
+  /* 检测题 */
+  .quiz-box{max-width:1000px;display:flex;flex-direction:column;gap:18px;width:100%;}
+  .quiz{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 22px;}
+  .quiz .qnum{font-size:12px;color:var(--muted);letter-spacing:2px;margin-bottom:6px;}
+  .quiz .qq{font-size:clamp(16px,1.7vw,22px);font-weight:700;line-height:1.5;margin-bottom:14px;}
+  .qopts{display:flex;flex-wrap:wrap;gap:10px;}
+  .qopt{
+    cursor:pointer;font-family:inherit;font-size:clamp(14px,1.3vw,18px);
+    padding:10px 18px;border-radius:10px;border:1px solid var(--line);
+    background:var(--panel2);color:var(--text);transition:.15s;text-align:left;
+  }
+  .qopt:hover{border-color:#4a6aa0;}
+  .qopt.right{background:#123a26;border-color:var(--ok);color:var(--ok);}
+  .qopt.wrong{background:#3a1e16;border-color:var(--warn);color:var(--warn);}
+  .qopt:disabled{cursor:default;opacity:.75;}
+  .qexp{margin-top:12px;font-size:clamp(13px,1.1vw,16px);color:var(--muted);line-height:1.6;min-height:20px;}
+  .qexp .y{color:var(--ok);font-weight:700;}
+  .qexp .n{color:var(--warn);font-weight:700;}
+
+  /* ===== 验证器页 ===== */
+  .page.verifier.active{display:grid;grid-template-columns:clamp(300px,26vw,380px) 1fr;gap:0;padding:0;overflow:hidden;}
+  .v-left{
+    border-right:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:14px;
+    overflow:auto;min-height:0;background:var(--bg);
+  }
+  .sec-title{font-size:13px;color:var(--muted);letter-spacing:2px;margin:0 0 8px;}
+  .hyp-list{display:flex;flex-direction:column;gap:8px;}
+  .hyp-btn{
+    width:100%;text-align:left;cursor:pointer;
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:11px 14px;color:var(--text);font-size:clamp(13px,1vw,15px);
+    display:flex;align-items:center;gap:10px;transition:.18s;font-family:inherit;line-height:1.35;
+  }
+  .hyp-btn .num{
+    flex:0 0 24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:var(--panel2);border:1px solid var(--line);font-weight:800;font-size:12px;color:var(--muted);
+  }
+  .hyp-btn:hover{border-color:#3a5a8f;background:var(--panel2);}
+  .hyp-btn.active{border-color:var(--accent);background:linear-gradient(180deg,#2a3a20,#1c2a1a);box-shadow:0 0 0 1px rgba(255,213,74,.35) inset;}
+  .hyp-btn.active .num{background:var(--accent);color:#1a1a1a;border-color:var(--accent);}
+  .tbl-wrap{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;}
+  table{width:100%;border-collapse:collapse;font-size:clamp(11px,.85vw,13px);}
+  th,td{padding:7px 6px;text-align:left;border-bottom:1px solid rgba(38,54,90,.65);vertical-align:top;}
+  th{color:var(--muted);font-weight:600;font-size:clamp(10px,.78vw,12px);white-space:nowrap;}
+  tr:last-child td{border-bottom:none;}
+  td.k{white-space:nowrap;font-weight:700;}
+  td .ans{color:var(--ok);font-weight:700;}
+  td .ans.no{color:var(--warn);}
+  td .pending{color:#5c6f92;}
+  .btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+  .win-toggle{display:flex;gap:6px;margin-top:2px;}
+  .win-toggle button{
+    flex:1;cursor:pointer;font-family:inherit;font-weight:700;font-size:12px;
+    padding:7px 4px;border-radius:9px;border:1px solid var(--line);
+    background:var(--panel);color:var(--muted);transition:.15s;
+  }
+  .win-toggle button.on{background:#22303f;color:var(--accent);border-color:var(--accent);}
+  .v-stage{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;}
+  #stageBox{flex:1;position:relative;min-height:0;}
+  canvas{width:100%;height:100%;display:block;}
+  .hud{position:absolute;top:14px;left:16px;display:flex;gap:10px;flex-wrap:wrap;pointer-events:none;}
+  .chip{
+    background:rgba(17,28,48,.82);border:1px solid var(--line);border-radius:999px;
+    padding:7px 14px;font-size:clamp(12px,.9vw,14px);display:flex;align-items:center;gap:7px;
+  }
+  .chip .dot{width:9px;height:9px;border-radius:50%;background:#8fa6d8;}
+  .chip.day .dot{background:var(--accent);box-shadow:0 0 10px var(--accent);}
+  .chip.night .dot{background:#7d93c8;}
+  .chip b{font-weight:800;}
+  .caption{
+    position:absolute;bottom:14px;left:50%;transform:translateX(-50%);
+    max-width:min(88%,820px);text-align:center;pointer-events:none;
+    background:rgba(10,17,32,.72);border:1px solid var(--line);border-radius:12px;
+    padding:9px 16px;font-size:clamp(12px,.92vw,15px);color:#dbe6fb;line-height:1.5;
+  }
+  .caption b{color:var(--accent);}
+
+  /* ===== 底部翻页 ===== */
+  footer{
+    border-top:1px solid var(--line);padding:10px 22px;flex:0 0 auto;
+    display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;
+  }
+  .pg-dot{width:10px;height:10px;border-radius:50%;background:var(--line);cursor:pointer;transition:.15s;border:none;padding:0;}
+  .pg-dot.on{background:var(--accent);transform:scale(1.3);}
+  .pg-dot.step{background:#3d7dd8;}
+
+  .toast{
+    position:fixed;left:50%;top:76px;transform:translateX(-50%) translateY(-10px);
+    background:rgba(20,34,60,.96);border:1px solid #3a5a8f;border-radius:10px;
+    padding:10px 18px;font-size:14px;color:#e8eefc;opacity:0;transition:.25s;pointer-events:none;z-index:50;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  @media (max-width:820px){
+    .page.verifier.active{grid-template-columns:1fr;grid-template-rows:auto 1fr;}
+    .v-left{order:2;border-right:none;border-top:1px solid var(--line);max-height:42vh;}
+    .v-stage{order:1;}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>昼夜交替的<b>解释</b></h1>
+  <span class="sub">教科版 · 科学六年级上册 · 第三单元 第2课　|　观察点：平凉</span>
+  <span class="pg-ind"><b id="pgCur">1</b> / 14</span>
+  <button class="btn" id="btnFull">⛶ 全屏</button>
+</header>
+
+<div class="pages" id="pages">
+
+  <!-- P1 封面 -->
+  <section class="page content active" data-page="1">
+    <div class="pg-kicker">教科版 · 六年级上册科学</div>
+    <h2 class="pg-title">昼夜交替的<b>解释</b></h2>
+    <div class="pg-main">
+      <p>第三单元「地球的运动」· 第2课</p>
+      <p style="color:var(--muted);font-size:clamp(14px,1.4vw,20px);">今天，我们当一回"小侦探"，给昼夜交替找一个靠谱的解释。</p>
+    </div>
+  </section>
+
+  <!-- P2 学习目标 -->
+  <section class="page content" data-page="2">
+    <div class="pg-kicker">学习目标</div>
+    <h2 class="pg-title">这节课，我们要学会——</h2>
+    <ul class="goal-list">
+      <li><span class="n">1</span><span>能对昼夜交替现象，提出自己的<b>假说</b>。</span></li>
+      <li><span class="n">2</span><span>能用模型，<b>模拟验证</b>不同假说能不能解释昼夜交替。</span></li>
+      <li><span class="n">3</span><span>通过对比<b>周期</b>，发现"能解释 ≠ 唯一正确"，意识到还需要更多证据。</span></li>
+      <li><span class="n">4</span><span>知道昼夜交替<b>主要由地球自转形成</b>。</span></li>
+    </ul>
+  </section>
+
+  <!-- P3 聚焦导入 -->
+  <section class="page content" data-page="3">
+    <div class="pg-kicker">聚焦</div>
+    <h2 class="pg-title">太阳东升西落，谁在转？</h2>
+    <div class="pg-main">
+      <p>太阳每天从<b>东边</b>升起、<b>西边</b>落下，白天黑夜一轮一轮地来，这是我们天天见到的现象。</p>
+      <p class="pg-q">这到底是"太阳绕着地球转"，还是"地球自己在转"？</p>
+    </div>
+    <div class="pg-teacher">【师】先别急着说答案，就说你<b>凭什么</b>这么认为。（停顿，请 2–3 人回答，把学生的说法记下来）</div>
+  </section>
+
+  <!-- P4 提出假说 -->
+  <section class="page content" data-page="4">
+    <div class="pg-kicker">探索 · 提出假说</div>
+    <h2 class="pg-title">地球和太阳，可能怎么动？</h2>
+    <div class="hyp-cards">
+      <div class="hyp-card"><span class="tag">假说 ①</span><span class="t">地球不动，太阳绕地球转</span><span class="d">太阳自东向西，一天绕一圈</span></div>
+      <div class="hyp-card"><span class="tag">假说 ②</span><span class="t">太阳不动，地球绕太阳转</span><span class="d">地球公转，一年绕一圈</span></div>
+      <div class="hyp-card"><span class="tag">假说 ③</span><span class="t">太阳不动，地球自转</span><span class="d">地球在原地自转</span></div>
+      <div class="hyp-card"><span class="tag">假说 ④</span><span class="t">地球绕太阳转，同时自转</span><span class="d">公转 + 自转</span></div>
+    </div>
+    <div class="pg-teacher" style="margin-top:22px;">【师】四个假说<b>先不判断谁对谁错</b>。我们一条一条来验。</div>
+  </section>
+
+  <!-- P5 验证器说明 -->
+  <section class="page content" data-page="5">
+    <div class="pg-kicker">探索 · 假说对比验证器</div>
+    <h2 class="pg-title">怎么用这个"验证器"？</h2>
+    <div class="pg-main">
+      <p>中间是<b>俯视的地球圆盘</b>（从北极往下看），太阳固定在一边，黄色圆点<b>「平凉」</b>是我们的观察地点。</p>
+      <p>一条假说一条假说地看：平凉这个地方，会不会<b>一会儿亮、一会儿暗</b>？一轮要<b>多久</b>？</p>
+      <p style="color:var(--accent);">⚠️ 看假说②时，记得把观察窗切到「1 年」——它转一整圈要一年，在「1 天」里几乎不动。</p>
+    </div>
+    <div class="pg-teacher">【师】下一页就是验证器，学生可以上台来拖。看完一条，先让学生说判断，再点「揭晓本假说」填表。</div>
+  </section>
+
+  <!-- P6 验证器 -->
+  <section class="page verifier" data-page="6">
+    <div class="v-left">
+      <div>
+        <p class="sec-title">① 选择一种假说</p>
+        <div class="hyp-list" id="hypList"></div>
+      </div>
+      <div>
+        <p class="sec-title">② 观察窗</p>
+        <div class="win-toggle" id="winToggle">
+          <button data-days="1" class="on">1 天</button>
+          <button data-days="365">1 年</button>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+        <p class="sec-title">③ 对比记录表</p>
+        <table>
+          <thead><tr><th>假说</th><th>有昼夜交替？</th><th>多久一次？</th></tr></thead>
+          <tbody id="recBody"></tbody>
+        </table>
+        <div class="btn-row">
+          <button class="btn primary" id="btnReveal">揭晓本假说</button>
+          <button class="btn" id="btnReplay">重播</button>
+        </div>
+      </div>
+    </div>
+    <div class="v-stage">
+      <div id="stageBox">
+        <canvas id="stage"></canvas>
+        <div class="hud">
+          <div class="chip" id="chipState"><span class="dot"></span>平凉：<b>—</b></div>
+          <div class="chip">模拟时间：<b id="chipTime">0.0</b> 天</div>
+          <div class="chip">昼夜交替：<b id="chipCount">0</b> 次</div>
+        </div>
+        <div class="caption" id="caption">选择左侧任意假说，看平凉点在地球上转进白天、还是转进黑夜。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- P7 并排对比 -->
+  <section class="page content" data-page="7">
+    <div class="pg-kicker">探索 · 并排对比</div>
+    <h2 class="pg-title">四条假说，周期不一样</h2>
+    <table class="big-table">
+      <thead><tr><th>假说</th><th>有昼夜交替？</th><th>一轮周期</th><th>和"一天一轮"相符？</th></tr></thead>
+      <tbody>
+        <tr><td>① 太阳绕地球转</td><td class="ok">有</td><td>约一天</td><td class="ok">✔</td></tr>
+        <tr><td>② 地球公转（不自转）</td><td class="ok">有</td><td class="bad">约一年</td><td class="bad">✘</td></tr>
+        <tr><td>③ 地球自转</td><td class="ok">有</td><td>约一天</td><td class="ok">✔</td></tr>
+        <tr><td>④ 公转 + 自转</td><td class="ok">有</td><td>约一天</td><td class="ok">✔</td></tr>
+      </tbody>
+    </table>
+    <div class="pg-main" style="margin-top:22px;">
+      <p>四条假说<b>都能</b>"转出"昼夜交替，但周期不同：<b>②约一年，①③④约一天</b>。</p>
+      <p class="pg-q">我们生活里的昼夜，一轮是多久？哪几条假说跟这个事实对得上？</p>
+    </div>
+  </section>
+
+  <!-- P8 记录表与讨论 -->
+  <section class="page content" data-page="8">
+    <div class="pg-kicker">探索 · 研讨</div>
+    <h2 class="pg-title">都能解释，怎么选？</h2>
+    <div class="pg-main">
+      <p>①③④都能"圆"昼夜、周期也都是一天，单看昼夜现象，<b>我们分不出谁才是真相</b>。</p>
+      <p class="pg-q">能解释现象，就等于它是真相吗？还需要什么帮我们选？</p>
+    </div>
+    <div class="pg-teacher">【关键句】能解释现象，<b>不等于</b>就是真相。四条都能"圆"昼夜，可只有既和事实对得上、又更简单的，才更可能是真的。</div>
+  </section>
+
+  <!-- P9 研讨1、2问 -->
+  <section class="page content" data-page="9">
+    <div class="pg-kicker">研讨</div>
+    <h2 class="pg-title">研讨 · 第1、2问</h2>
+    <div class="qa">
+      <div class="qa-item">
+        <div class="q">① 怎样判断模型上是否出现了昼夜交替？</div>
+        <div class="a">看同一个观察点，是不是<b>轮流经历亮（白天）和暗（黑夜）</b>。</div>
+      </div>
+      <div class="qa-item">
+        <div class="q">② 可以解释昼夜交替的假说有几种？有什么不同？</div>
+        <div class="a">有 <b>4 种</b>。它们都是地球和太阳<b>相对运动</b>的不同安排，关键是<b>周期不同</b>（②约一年，①③④约一天）。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- P10 研讨3问 + 收口 -->
+  <section class="page content" data-page="10">
+    <div class="pg-kicker">研讨 · 收口</div>
+    <h2 class="pg-title">研讨 · 第3问 + 证据收口</h2>
+    <div class="qa">
+      <div class="qa-item">
+        <div class="q">③ 现在，科学家们是怎样解释昼夜交替的？</div>
+        <div class="a"><b>地球自转</b>是产生昼夜交替现象的<b>根本原因</b>。</div>
+      </div>
+    </div>
+    <div class="pg-main" style="margin-top:18px;">
+      <p>能圆昼夜 ≠ 就是真相，还要看它是否和「<b>24 小时一轮</b>」「<b>自西向东</b>」这些事实对得上。科学家用更多证据，最终锁定——<b>地球自转</b>。</p>
+    </div>
+  </section>
+
+  <!-- P11 结论大字页 -->
+  <section class="page content conclusion" data-page="11">
+    <div class="pg-kicker">结论</div>
+    <h2 class="pg-title">一起读一读</h2>
+    <div class="concl">
+      昼夜交替主要由<span class="hl">地球自转</span>形成。<br><br>
+      地球<span class="hl">不发光、也不透明</span>，太阳只能照亮它的一半——朝向太阳的一面是白天，背向太阳的一面是黑夜。<br><br>
+      地球不停地<span class="hl">自西向东</span>自转，周期约 <span class="hl">24 小时</span>，使同一地点轮流经历白天和黑夜，形成昼夜交替。
+    </div>
+  </section>
+
+  <!-- P12 拓展 -->
+  <section class="page content" data-page="12">
+    <div class="pg-kicker">拓展（示意级）</div>
+    <h2 class="pg-title">地心说 vs 日心说</h2>
+    <div class="pg-main">
+      <p>古人也纠结过同样的问题。</p>
+      <p><b>托勒密·地心说</b>：地球居中，天体都绕地球转——能解释不少现象，但得加一堆复杂的"本轮"才勉强圆上。</p>
+      <p><b>哥白尼·日心说</b>：太阳居中，地球自转又公转——解释起来<b>更简洁</b>。</p>
+      <p class="pg-q">能解释，不等于就是真相。科学靠证据，一步步往"更真、更简洁"的方向修。</p>
+    </div>
+  </section>
+
+  <!-- P13 检测 -->
+  <section class="page content" data-page="13">
+    <div class="pg-kicker">当堂检测</div>
+    <h2 class="pg-title">做四道题，看看收获得怎么样</h2>
+    <div class="quiz-box" id="quizBox"></div>
+  </section>
+
+  <!-- P14 小结 + 作业 -->
+  <section class="page content" data-page="14">
+    <div class="pg-kicker">小结 + 作业</div>
+    <h2 class="pg-title">一句话记住今天</h2>
+    <div class="pg-main">
+      <p class="pg-q">昼夜交替，主要是地球<span style="text-decoration:underline;">自西向东自转</span>形成的。</p>
+      <p style="margin-top:24px;color:var(--muted);">【作业】回家连续一周，记录每天日出和日落的时间（用天气软件或看天色），看看昼夜是不是约 24 小时一轮。</p>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <button class="btn" id="btnPrev">‹ 上一页</button>
+  <div id="pgDots" style="display:flex;gap:8px;align-items:center;"></div>
+  <button class="btn primary" id="btnNext">下一页 ›</button>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ============ 翻页 ============ */
+  const pages = [...document.querySelectorAll('.page')];
+  const TOTAL = pages.length;
+  let cur = 0;
+  const pgCur = document.getElementById('pgCur');
+  const pgDots = document.getElementById('pgDots');
+
+  for(let i=0;i<TOTAL;i++){
+    const d = document.createElement('button');
+    d.className = 'pg-dot';
+    d.title = '第' + (i+1) + '页';
+    d.addEventListener('click', ()=>goTo(i));
+    pgDots.appendChild(d);
+  }
+  const dots = [...pgDots.children];
+
+  function goTo(i){
+    if(i < 0 || i >= TOTAL) return;
+    cur = i;
+    pages.forEach((p,idx)=>p.classList.toggle('active', idx===i));
+    dots.forEach((d,idx)=>{
+      d.classList.toggle('on', idx===i);
+      d.classList.toggle('step', idx===5);
+    });
+    pgCur.textContent = (i+1);
+    if(i === 5){ resizeVerifier(); }   // 进入验证器页时重算画布
+    if(typeof window.__vRunning !== 'undefined'){ /* noop */ }
+  }
+  document.getElementById('btnPrev').addEventListener('click', ()=>goTo(cur-1));
+  document.getElementById('btnNext').addEventListener('click', ()=>goTo(cur+1));
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'ArrowRight') goTo(cur+1);
+    else if(e.key === 'ArrowLeft') goTo(cur-1);
+  });
+  document.getElementById('btnFull').addEventListener('click', function(){
+    if(!document.fullscreenElement){
+      if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+    } else {
+      if(document.exitFullscreen) document.exitFullscreen();
+    }
+  });
+
+  /* ============ 检测题 ============ */
+  const QUIZ = [
+    { type:'judge', q:'可以用来解释昼夜交替现象的假说，一共有 4 种。', ans:true,
+      exp:'教材研讨第2问：可用于解释昼夜交替现象的假说有 4 种（太阳绕地球转／地球公转／地球自转／公转+自转）。' },
+    { type:'judge', q:'昼夜交替主要由地球自转形成；地球自西向东自转，周期约 24 小时。', ans:true,
+      exp:'对应教材标准结论句；地球自转是昼夜交替的根本原因。' },
+    { type:'choice', q:'下面哪种假说，模拟出的"昼夜交替周期"约是一年（不是一天）？',
+      opts:['地球不动，太阳绕地球转','太阳不动，地球绕太阳转（公转）','太阳不动，地球自转','地球绕太阳转，同时自转'], ans:1,
+      exp:'只有"公转"一条：地球绕太阳一整圈才经历一次亮暗交替，周期约一年；其余三种都约一天。' },
+    { type:'choice', q:'地球为什么会出现"白昼"与"黑夜"两面？',
+      opts:['地球自己会发光','地球不发光、也不透明，太阳只能照亮它的一半','太阳绕着地球转','因为地球太大'], ans:1,
+      exp:'地球既不发光也不透明，太阳光只能照到朝向它的一半：朝向太阳的是白天，背向太阳的是黑夜。' }
+  ];
+
+  const quizBox = document.getElementById('quizBox');
+  QUIZ.forEach((q, qi)=>{
+    const card = document.createElement('div');
+    card.className = 'quiz';
+    let optsHtml;
+    if(q.type === 'judge'){
+      optsHtml = '<div class="qopts"><button class="qopt" data-v="1">√ 正确</button><button class="qopt" data-v="0">✗ 错误</button></div>';
+    } else {
+      optsHtml = '<div class="qopts">' + q.opts.map((o,i)=>'<button class="qopt" data-v="'+i+'">'+o+'</button>').join('') + '</div>';
+    }
+    card.innerHTML = '<div class="qnum">第 '+(qi+1)+' 题 · '+(q.type==='judge'?'判断':'选择')+'</div>' +
+                     '<div class="qq">'+q.q+'</div>' + optsHtml + '<div class="qexp"></div>';
+    quizBox.appendChild(card);
+    card.querySelectorAll('.qopt').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        if(card.dataset.done) return;
+        card.dataset.done = '1';
+        const v = parseInt(btn.dataset.v, 10);
+        const correct = q.type==='judge' ? ((v===1)===q.ans) : (v===q.ans);
+        card.querySelectorAll('.qopt').forEach(b=>{
+          const bv = parseInt(b.dataset.v, 10);
+          const bc = q.type==='judge' ? ((bv===1)===q.ans) : (bv===q.ans);
+          if(bc) b.classList.add('right');
+          else if(b === btn) b.classList.add('wrong');
+          b.disabled = true;
+        });
+        card.querySelector('.qexp').innerHTML = (correct ? '<span class="y">✓ 答对了</span>　' : '<span class="n">✗ 再想想</span>　') + q.exp;
+      });
+    });
+  });
+
+  /* ============ 验证器引擎 ============ */
+  const LAMBDA0 = -0.8;
+  const LAT_PINGLIANG = 35.5;
+  const R_FACTOR = Math.cos(LAT_PINGLIANG * Math.PI / 180);
+  const ANIM_SECONDS = 9;
+
+  const HYPS = [
+    { id:0, title:"地球不动，太阳绕地球转",        short:"太阳绕地球",
+      alt:"有", altCls:"", period:"一天一次",
+      cap:"地球不动，太阳绕着地球一天转一圈，平凉点被依次照亮、变暗 —— <b>有昼夜交替，一天一次</b>。" },
+    { id:1, title:"太阳不动，地球绕太阳转（公转）", short:"地球公转",
+      alt:"有", altCls:"", period:"一年一次",
+      cap:"太阳不动，地球绕太阳一年转一圈、自身不转 —— 昼夜也会交替，但<b>一年才一次</b>，跟“每天昼夜交替”对不上。<br><span style='color:#9db0d2'>（把左边观察窗切到「1 年」，才看得到它转完整一圈。）</span>" },
+    { id:2, title:"太阳不动，地球自转",            short:"地球自转",
+      alt:"有", altCls:"", period:"一天一次",
+      cap:"太阳不动，地球在原地自西向东自转 —— 平凉点随自转一天一次进出昼夜，<b>有昼夜交替，一天一次</b>。" },
+    { id:3, title:"地球绕太阳转，同时自转",        short:"公转+自转",
+      alt:"有", altCls:"", period:"一天一次",
+      cap:"地球一边绕太阳公转，一边自转 —— 平凉点随自转一天一次进出昼夜，<b>一天一次交替</b>。" }
+  ];
+
+  const state = { hyp:0, winDays:1, t:0, running:true, count:0, prevDay:null, revealed:[false,false,false,false] };
+
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+  const box = document.getElementById('stageBox');
+  const hypList = document.getElementById('hypList');
+  const recBody = document.getElementById('recBody');
+  const chipState = document.getElementById('chipState');
+  const chipTime = document.getElementById('chipTime');
+  const chipCount = document.getElementById('chipCount');
+  const caption = document.getElementById('caption');
+  const toastEl = document.getElementById('toast');
+  const winToggle = document.getElementById('winToggle');
+
+  let dpr = Math.max(1, Math.min(window.devicePixelRatio || 1, 2));
+  let W = 800, H = 600;
+
+  HYPS.forEach((h,i)=>{
+    const b = document.createElement('button');
+    b.className = 'hyp-btn' + (i===0?' active':'');
+    b.innerHTML = '<span class="num">'+(i+1)+'</span><span>'+h.title+'</span>';
+    b.addEventListener('click', ()=>selectHyp(i));
+    hypList.appendChild(b);
+  });
+
+  function renderTable(){
+    recBody.innerHTML = '';
+    HYPS.forEach((h,i)=>{
+      const tr = document.createElement('tr');
+      const rev = state.revealed[i];
+      tr.innerHTML =
+        '<td class="k">'+h.short+'</td>' +
+        '<td>'+(rev ? '<span class="ans '+(h.altCls||'')+'">'+h.alt+'</span>' : '<span class="pending">？</span>')+'</td>' +
+        '<td>'+(rev ? '<span class="ans">'+h.period+'</span>' : '<span class="pending">？</span>')+'</td>';
+      recBody.appendChild(tr);
+    });
+  }
+
+  function selectHyp(i){
+    state.hyp = i; state.t = 0; state.running = true; state.count = 0; state.prevDay = null;
+    [...hypList.children].forEach((el,idx)=>el.classList.toggle('active', idx===i));
+    caption.innerHTML = HYPS[i].cap;
+    renderTable();
+    updateHud(null);
+  }
+
+  function revealCurrent(){
+    const i = state.hyp;
+    state.revealed[i] = true;
+    renderTable();
+    showToast('已揭晓：假说' + (i+1) + ' —— ' + HYPS[i].alt + '昼夜交替，' + HYPS[i].period);
+  }
+
+  let toastTimer = null;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=>toastEl.classList.remove('show'), 2600);
+  }
+
+  document.getElementById('btnReveal').addEventListener('click', revealCurrent);
+  document.getElementById('btnReplay').addEventListener('click', ()=>{
+    state.t = 0; state.count = 0; state.prevDay = null; state.running = true;
+  });
+  winToggle.addEventListener('click', (e)=>{
+    const btn = e.target.closest('button');
+    if(!btn) return;
+    [...winToggle.children].forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+    state.winDays = parseInt(btn.dataset.days, 10);
+    state.t = 0; state.count = 0; state.prevDay = null; state.running = true;
+  });
+
+  function resizeVerifier(){
+    const r = box.getBoundingClientRect();
+    W = Math.max(320, r.width);
+    H = Math.max(280, r.height);
+    dpr = Math.max(1, Math.min(window.devicePixelRatio || 1, 2));
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
+  }
+  window.addEventListener('resize', resizeVerifier);
+
+  function drawSun(x, y, r){
+    const g = ctx.createRadialGradient(x, y, r*0.2, x, y, r*2.6);
+    g.addColorStop(0, 'rgba(255,248,192,0.95)');
+    g.addColorStop(0.35, 'rgba(255,213,74,0.55)');
+    g.addColorStop(1, 'rgba(255,213,74,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(x, y, r*2.6, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2);
+    ctx.fillStyle = '#ffcf3a'; ctx.fill();
+    ctx.strokeStyle = 'rgba(255,240,170,0.9)'; ctx.lineWidth = 1.5; ctx.stroke();
+  }
+
+  function drawEarth(cx, cy, r, sunDir, pingLambda){
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2);
+    ctx.fillStyle = '#16233f'; ctx.fill();
+
+    const sunAng = Math.atan2(sunDir.y, sunDir.x);
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.clip();
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, sunAng - Math.PI/2, sunAng + Math.PI/2);
+    ctx.closePath();
+    ctx.fillStyle = '#2f6fc4'; ctx.fill();
+    ctx.restore();
+
+    const spin = pingLambda - LAMBDA0;
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.clip();
+    ctx.strokeStyle = 'rgba(255,255,255,0.09)'; ctx.lineWidth = 1;
+    for(let i=1;i<=3;i++){
+      ctx.beginPath(); ctx.arc(cx, cy, r*i/4, 0, Math.PI*2); ctx.stroke();
+    }
+    for(let a=0;a<Math.PI;a+=Math.PI/6){
+      const aa = a + spin;
+      ctx.beginPath();
+      ctx.moveTo(cx+Math.cos(aa)*r, cy+Math.sin(aa)*r);
+      ctx.lineTo(cx-Math.cos(aa)*r, cy-Math.sin(aa)*r);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2);
+    ctx.strokeStyle = 'rgba(140,180,240,0.55)'; ctx.lineWidth = 2; ctx.stroke();
+
+    const px = cx + Math.cos(pingLambda) * r * R_FACTOR;
+    const py = cy + Math.sin(pingLambda) * r * R_FACTOR;
+    const dot = Math.cos(pingLambda)*sunDir.x + Math.sin(pingLambda)*sunDir.y;
+    const isDay = dot > 0;
+
+    ctx.beginPath(); ctx.arc(px, py, r*0.11, 0, Math.PI*2);
+    ctx.fillStyle = isDay ? 'rgba(255,213,74,0.28)' : 'rgba(120,150,210,0.22)';
+    ctx.fill();
+    ctx.beginPath(); ctx.arc(px, py, Math.max(4, r*0.052), 0, Math.PI*2);
+    ctx.fillStyle = isDay ? '#ffd54a' : '#8fa6d8'; ctx.fill();
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.stroke();
+
+    const fs = Math.max(12, r*0.20);
+    ctx.font = '700 ' + fs + 'px "Microsoft YaHei", sans-serif';
+    ctx.textBaseline = 'middle';
+    const toRight = Math.cos(pingLambda) >= 0;
+    ctx.textAlign = toRight ? 'left' : 'right';
+    const lx = px + (toRight ? r*0.09 : -r*0.09);
+    const ly = py - r*0.13;
+    ctx.fillStyle = 'rgba(255,255,255,0.96)';
+    ctx.fillText('平凉', lx, ly);
+
+    return isDay;
+  }
+
+  function render(){
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    const cxc = W/2, cyc = H*0.47;
+    const scale = Math.min(W, H);
+    const t = state.t;
+    const hyp = state.hyp;
+    let dayFlag;
+
+    if(hyp === 0 || hyp === 2){
+      const earthR = scale * 0.30;
+      let sunDir, pingLambda;
+      if(hyp === 0){
+        const theta = 2*Math.PI * t;
+        sunDir = { x:Math.cos(theta), y:Math.sin(theta) };
+        drawSun(cxc + sunDir.x*earthR*1.95, cyc + sunDir.y*earthR*1.95, earthR*0.16);
+        pingLambda = LAMBDA0;
+      } else {
+        sunDir = { x:1, y:0 };
+        drawSun(cxc + earthR*1.95, cyc, earthR*0.16);
+        pingLambda = LAMBDA0 + 2*Math.PI * t;
+      }
+      dayFlag = drawEarth(cxc, cyc, earthR, sunDir, pingLambda);
+    } else {
+      const orbR = scale * 0.31;
+      const beta = 2*Math.PI * t / 365;
+      const beta0 = 0.6;
+      const ang = beta0 + beta;
+      const earthCx = cxc + Math.cos(ang) * orbR;
+      const earthCy = cyc + Math.sin(ang) * orbR;
+      const earthR = scale * 0.105;
+
+      let sx = cxc - earthCx, sy = cyc - earthCy;
+      const len = Math.hypot(sx, sy) || 1;
+      const sunDir = { x:sx/len, y:sy/len };
+
+      ctx.beginPath(); ctx.arc(cxc, cyc, orbR, 0, Math.PI*2);
+      ctx.strokeStyle = 'rgba(120,150,200,0.25)';
+      ctx.lineWidth = 1.5; ctx.setLineDash([6, 8]); ctx.stroke(); ctx.setLineDash([]);
+
+      drawSun(cxc, cyc, scale*0.055);
+
+      let pingLambda;
+      if(hyp === 1){
+        pingLambda = LAMBDA0;
+      } else {
+        pingLambda = LAMBDA0 + 2*Math.PI * t;
+      }
+      dayFlag = drawEarth(earthCx, earthCy, earthR, sunDir, pingLambda);
+    }
+
+    return dayFlag;
+  }
+
+  function updateHud(isDay){
+    if(isDay === null){
+      chipState.className = 'chip';
+      chipState.innerHTML = '<span class="dot"></span>平凉：<b>—</b>';
+    } else {
+      chipState.className = 'chip ' + (isDay ? 'day' : 'night');
+      chipState.innerHTML = '<span class="dot"></span>平凉：<b>' + (isDay ? '白天' : '黑夜') + '</b>';
+    }
+    chipTime.textContent = state.t.toFixed(1);
+    chipCount.textContent = state.count;
+  }
+
+  let lastTs = 0;
+  function loop(ts){
+    if(!lastTs) lastTs = ts;
+    const dtSec = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+
+    if(cur === 5){
+      if(state.running){
+        const perSec = state.winDays / ANIM_SECONDS;
+        state.t += perSec * dtSec;
+        if(state.t >= state.winDays){
+          state.t = state.winDays;
+          state.running = false;
+        }
+      }
+      const isDay = render();
+      if(typeof isDay === 'boolean'){
+        if(state.prevDay === false && isDay === true){ state.count += 1; }
+        state.prevDay = isDay;
+        updateHud(isDay);
+      } else {
+        updateHud(null);
+      }
+    }
+
+    requestAnimationFrame(loop);
+  }
+
+  /* 启动 */
+  resizeVerifier();
+  renderTable();
+  selectHyp(0);
+  if(typeof ResizeObserver !== 'undefined'){
+    new ResizeObserver(()=>{ resizeVerifier(); }).observe(box);
+  }
+  requestAnimationFrame(loop);
+
+})();
+</script>
+</body>
+</html>
